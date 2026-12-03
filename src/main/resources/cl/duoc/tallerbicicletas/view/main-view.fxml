@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+  Cambios respecto del proyecto base (EP3): titulo "Deluxe Bikes", hoja de estilos CSS en archivo aparte,
+  clases de estilo (styleClass) en lugar de estilos en linea, y seccion de imagen (boton + vista previa).
+  Todos los fx:id y los metodos onAction originales se mantienen.
+-->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.tallerbicicletas.controller.MainController"
+      stylesheets="@../css/deluxe-bikes.css"
+      prefWidth="1180" prefHeight="740">
+
+    <!-- Encabezado -->
+    <HBox styleClass="encabezado" alignment="CENTER_LEFT" spacing="14">
+        <Label text="Deluxe Bikes" styleClass="marca"/>
+        <Label text="Registro de bicicletas" styleClass="subtitulo"/>
+    </HBox>
+
+    <VBox styleClass="contenido" spacing="12" VBox.vgrow="ALWAYS">
+
+        <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+            <!-- Formulario -->
+            <VBox spacing="10" prefWidth="340" minWidth="340">
+
+                <VBox styleClass="seccion" spacing="8">
+                    <Label text="Datos generales" styleClass="titulo-seccion"/>
+                    <GridPane hgap="10" vgap="8">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="118"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <Label text="Tipo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cbTipo" promptText="Seleccione" maxWidth="Infinity"
+                                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="Código" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtCodigo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <Label text="Año" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtAnioFabricacion" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                        <Label text="Peso (kg)" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtPeso" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    </GridPane>
+                </VBox>
+
+                <VBox styleClass="seccion" spacing="8">
+                    <Label text="Datos de la bicicleta eléctrica" styleClass="titulo-seccion"/>
+                    <GridPane hgap="10" vgap="8">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="118"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <Label text="Autonomía (km)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtAutonomia" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    </GridPane>
+                    <CheckBox fx:id="chkBateriaCertificada" text="Batería certificada"/>
+                    <CheckBox fx:id="chkGarantiaExtendida" text="Garantía extendida"/>
+                </VBox>
+
+                <VBox styleClass="seccion" spacing="8">
+                    <Label text="Datos de la bicicleta de montaña" styleClass="titulo-seccion"/>
+                    <GridPane hgap="10" vgap="8">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="118"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <Label text="Suspensiones" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtSuspensiones" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    </GridPane>
+                </VBox>
+
+                <VBox styleClass="seccion" spacing="8">
+                    <Label text="Imagen" styleClass="titulo-seccion"/>
+                    <Button text="Seleccionar imagen..." styleClass="secundario"
+                            onAction="#onSeleccionarImagen"/>
+                </VBox>
+
+                <HBox spacing="8">
+                    <Button fx:id="btnRegistrar" text="Registrar" defaultButton="true"
+                            styleClass="primario" prefWidth="130" onAction="#onRegistrar"/>
+                    <Button fx:id="btnCancelar" text="Cancelar edición" styleClass="secundario"
+                            onAction="#onCancelar"/>
+                </HBox>
+            </VBox>
+
+            <!-- Tabla y vista previa -->
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="40"/>
+                        <TableColumn fx:id="colTipo" text="Tipo" prefWidth="198"/>
+                        <TableColumn fx:id="colCodigo" text="Código" prefWidth="86"/>
+                        <TableColumn fx:id="colAnioFabricacion" text="Año" prefWidth="77"/>
+                        <TableColumn fx:id="colPeso" text="Peso (kg)" prefWidth="103"/>
+                        <TableColumn fx:id="colCosto" text="Costo de mantención" prefWidth="189"/>
+                    </columns>
+                </TableView>
+
+                <HBox spacing="12" alignment="BOTTOM_LEFT">
+                    <HBox spacing="8" alignment="BOTTOM_LEFT">
+                        <Button text="Editar" styleClass="secundario" onAction="#onEditar"/>
+                        <Button text="Eliminar" styleClass="peligro" onAction="#onEliminar"/>
+                    </HBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <VBox spacing="6" alignment="CENTER">
+                        <StackPane styleClass="marco-imagen" prefWidth="236" prefHeight="166"
+                                   minWidth="236" minHeight="166" maxWidth="236" maxHeight="166">
+                            <ImageView fx:id="imgPreview" fitWidth="220" fitHeight="150" preserveRatio="true"/>
+                        </StackPane>
+                        <Label fx:id="lblNombreImagen" text="Ninguna imagen seleccionada" styleClass="nota"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </HBox>
+
+        <!-- Área de mensajes -->
+        <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
+    </VBox>
+</VBox>

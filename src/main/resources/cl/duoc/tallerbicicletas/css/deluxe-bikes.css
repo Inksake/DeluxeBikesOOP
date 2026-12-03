@@ -1,0 +1,223 @@
+/* =====================================================================
+   Deluxe Bikes - hoja de estilos JavaFX (archivo separado del FXML)
+   Paleta: verde pino (marca), latón (acento), grises fríos (superficies).
+   ===================================================================== */
+
+.root {
+    -db-pino: #12433F;
+    -db-pino-oscuro: #0B2D2A;
+    -db-laton: #C8963E;
+    -db-fondo: #EDF0EF;
+    -db-superficie: #FFFFFF;
+    -db-tinta: #1B2A2F;
+    -db-tinta-suave: #5B6B6F;
+    -db-borde: #C4CFCC;
+    -db-seleccion: #D3E6E1;
+    -db-peligro: #A63D40;
+    -db-peligro-oscuro: #86302F;
+
+    -fx-font-family: "Segoe UI", "Noto Sans", "DejaVu Sans", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: -db-fondo;
+}
+
+/* ---------------------------------------------------------- encabezado */
+.encabezado {
+    -fx-background-color: -db-pino;
+    -fx-padding: 14 20 14 20;
+    -fx-border-color: transparent transparent -db-laton transparent;
+    -fx-border-width: 0 0 3 0;
+}
+
+.marca {
+    -fx-font-family: "Georgia", "DejaVu Serif", serif;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.subtitulo {
+    -fx-font-size: 14px;
+    -fx-text-fill: #BCD3CE;
+}
+
+.contenido {
+    -fx-padding: 16;
+}
+
+/* ---------------------------------------------------------- secciones del formulario */
+.seccion {
+    -fx-background-color: -db-superficie;
+    -fx-background-radius: 6;
+    -fx-border-color: -db-borde;
+    -fx-border-radius: 6;
+    -fx-padding: 12;
+}
+
+.titulo-seccion {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -db-pino;
+}
+
+.label {
+    -fx-text-fill: -db-tinta;
+}
+
+.nota {
+    -fx-font-size: 12px;
+    -fx-text-fill: -db-tinta-suave;
+}
+
+/* ---------------------------------------------------------- campos */
+.text-field {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+    -fx-border-color: -db-borde;
+    -fx-border-radius: 4;
+    -fx-padding: 6 8 6 8;
+    -fx-text-fill: -db-tinta;
+}
+
+.text-field:focused {
+    -fx-border-color: -db-pino;
+    -fx-border-width: 1.5;
+}
+
+.text-field:disabled {
+    -fx-background-color: #E4E9E8;
+    -fx-opacity: 0.65;
+}
+
+.combo-box-base {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+    -fx-border-color: -db-borde;
+    -fx-border-radius: 4;
+}
+
+.combo-box-base:focused {
+    -fx-border-color: -db-pino;
+}
+
+.check-box {
+    -fx-text-fill: -db-tinta;
+}
+
+.check-box .box {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-background-radius: 3;
+    -fx-border-color: -db-borde;
+    -fx-border-radius: 3;
+}
+
+.check-box:selected .box {
+    -fx-background-color: -db-pino;
+    -fx-border-color: -db-pino;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: white;
+}
+
+/* ---------------------------------------------------------- botones */
+.button {
+    -fx-cursor: hand;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-font-weight: bold;
+    -fx-padding: 7 16 7 16;
+}
+
+.button:disabled {
+    -fx-opacity: 0.5;
+}
+
+.button.primario {
+    -fx-background-color: -db-pino;
+    -fx-text-fill: white;
+}
+
+.button.primario:hover,
+.button.primario:focused {
+    -fx-background-color: -db-pino-oscuro;
+}
+
+.button.secundario {
+    -fx-background-color: white;
+    -fx-border-color: -db-pino;
+    -fx-text-fill: -db-pino;
+}
+
+.button.secundario:hover {
+    -fx-background-color: -db-seleccion;
+}
+
+.button.peligro {
+    -fx-background-color: -db-peligro;
+    -fx-text-fill: white;
+}
+
+.button.peligro:hover {
+    -fx-background-color: -db-peligro-oscuro;
+}
+
+/* ---------------------------------------------------------- tabla */
+.table-view {
+    -fx-background-color: -db-superficie;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-border-color: -db-borde;
+    -fx-border-radius: 6;
+    -fx-padding: 1;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: -db-pino;
+    -fx-background-radius: 5 5 0 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: -db-pino;
+    -fx-size: 36;
+    -fx-border-color: transparent #2B5E59 transparent transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.table-row-cell {
+    -fx-background-color: white;
+    -fx-border-color: transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #F4F7F6;
+}
+
+.table-row-cell:filled:selected,
+.table-view:focused .table-row-cell:filled:selected {
+    -fx-background-color: -db-seleccion;
+    -fx-text-background-color: -db-tinta;
+}
+
+.table-cell {
+    -fx-padding: 6 8 6 8;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* ---------------------------------------------------------- vista previa de imagen */
+.marco-imagen {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-color: -db-borde;
+    -fx-border-radius: 6;
+}
