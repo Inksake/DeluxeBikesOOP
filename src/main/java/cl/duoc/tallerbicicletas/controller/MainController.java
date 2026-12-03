@@ -41,6 +41,8 @@ public class MainController {
 
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
 
+
+    @FXML private TableColumn<Bicicleta, String> colSuspensiones;
     @FXML private ComboBox<String> cbTipo;
     @FXML private TextField txtCodigo;
     @FXML private TextField txtAnioFabricacion;
@@ -88,6 +90,12 @@ public class MainController {
 
         limpiarFormulario();
         cargarTabla();
+        colSuspensiones.setCellValueFactory(cellData -> {
+            String texto = (cellData.getValue() instanceof BicicletaMontanya bm)
+                    ? String.valueOf(bm.getSuspensiones())
+                    : "No aplica";
+            return new SimpleStringProperty(texto);
+        });
     }
 
     // ---------------------------------------------------------------- acciones

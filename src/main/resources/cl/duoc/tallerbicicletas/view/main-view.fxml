@@ -15,6 +15,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.beans.property.SimpleStringProperty?>
 
 <!--
   Cambios respecto del proyecto base (EP3): titulo "Deluxe Bikes", hoja de estilos CSS en archivo aparte,
@@ -107,6 +108,7 @@
                         <TableColumn fx:id="colCodigo" text="Código" prefWidth="86"/>
                         <TableColumn fx:id="colAnioFabricacion" text="Año" prefWidth="77"/>
                         <TableColumn fx:id="colPeso" text="Peso (kg)" prefWidth="103"/>
+                        <TableColumn fx:id="colSuspensiones" prefWidth="120.0" text="Suspensiones" />
                         <TableColumn fx:id="colCosto" text="Costo de mantención" prefWidth="189"/>
                     </columns>
                 </TableView>
